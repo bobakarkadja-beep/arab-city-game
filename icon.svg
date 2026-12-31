@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#0d1117"/>
+  <rect x="24" y="62" width="80" height="26" rx="8" fill="#e63946"/>
+  <rect x="40" y="46" width="48" height="20" rx="6" fill="#1d3557"/>
+  <circle cx="42" cy="92" r="10" fill="#f1faee"/>
+  <circle cx="86" cy="92" r="10" fill="#f1faee"/>
+  <text x="64" y="36" font-family="Arial" font-size="16" font-weight="bold" fill="#f1faee" text-anchor="middle">ARAB CITY</text>
+</svg>
