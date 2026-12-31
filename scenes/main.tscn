@@ -1,0 +1,156 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/car_controller.gd" id="2_car"]
+[ext_resource type="Script" path="res://scripts/traffic_manager.gd" id="3_traffic"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="5_mobile"]
+[ext_resource type="Script" path="res://scripts/traffic_car.gd" id="6_aicar"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.8, 1.2, 4.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(1.8, 1.2, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.85, 0.1, 0.1, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.6, 0.7, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+albedo_color = Color(0.1, 0.15, 0.2, 0.85)
+metallic = 0.9
+roughness = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+size = Vector3(14, 0.2, 600)
+
+[sub_resource type="StandardMaterial3D" id="Mat_road"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_road"]
+size = Vector3(14, 0.2, 600)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Road" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -250)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Road"]
+shape = SubResource("BoxShape3D_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Road"]
+mesh = SubResource("BoxMesh_road")
+surface_material_override/0 = SubResource("Mat_road")
+
+[node name="PlayerCar" type="Node3D" parent="."]
+script = ExtResource("2_car")
+
+[node name="Body" type="RigidBody3D" parent="PlayerCar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mass = 1200.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerCar/Body"]
+shape = SubResource("BoxShape3D_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerCar/Body"]
+mesh = SubResource("BoxMesh_body")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Cabin" type="MeshInstance3D" parent="PlayerCar/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.2)
+mesh = SubResource("BoxMesh_cabin")
+surface_material_override/0 = SubResource("Mat_glass")
+
+[node name="FrontLeft" type="VehicleWheel3D" parent="PlayerCar/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, -0.4, -1.4)
+use_as_steering = true
+wheel_radius = 0.35
+wheel_rest_length = 0.15
+wheel_friction_slip = 3.0
+
+[node name="FrontRight" type="VehicleWheel3D" parent="PlayerCar/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, -0.4, -1.4)
+use_as_steering = true
+wheel_radius = 0.35
+wheel_rest_length = 0.15
+wheel_friction_slip = 3.0
+
+[node name="RearLeft" type="VehicleWheel3D" parent="PlayerCar/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, -0.4, 1.4)
+use_as_traction = true
+wheel_radius = 0.35
+wheel_rest_length = 0.15
+wheel_friction_slip = 3.0
+
+[node name="RearRight" type="VehicleWheel3D" parent="PlayerCar/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, -0.4, 1.4)
+use_as_traction = true
+wheel_radius = 0.35
+wheel_rest_length = 0.15
+wheel_friction_slip = 3.0
+
+[node name="CameraPivot" type="Node3D" parent="PlayerCar"]
+
+[node name="Camera3D" type="Camera3D" parent="PlayerCar/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+fov = 70.0
+current = true
+
+[node name="EngineAudio" type="AudioStreamPlayer3D" parent="PlayerCar"]
+
+[node name="HornAudio" type="AudioStreamPlayer3D" parent="PlayerCar"]
+
+[node name="EngineStartAudio" type="AudioStreamPlayer3D" parent="PlayerCar"]
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("3_traffic")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="SpeedLabel" type="Label" parent="HUD"]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 340.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 48
+text = "0 km/h"
+
+[node name="GearLabel" type="Label" parent="HUD"]
+offset_left = 40.0
+offset_top = 120.0
+offset_right = 240.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 32
+text = "D"
+
+[node name="Minimap" type="Control" parent="HUD"]
+offset_left = 1000.0
+offset_top = 40.0
+offset_right = 1240.0
+offset_bottom = 280.0
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("5_mobile")
