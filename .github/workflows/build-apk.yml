@@ -17,8 +17,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK commandline tools
+        run: |
+          mkdir -p /opt/android-sdk/cmdline-tools
+          cd /opt/android-sdk/cmdline-tools
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q commandlinetools-linux-11076708_latest.zip
+          mv cmdline-tools latest
+          cd latest
+          yes | ./sdkmanager --licenses >/dev/null 2>&1 || true
+          ./sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
+        env:
+          ANDROID_SDK_ROOT: /opt/android-sdk
 
       - name: Download Godot 4.3
         run: |
@@ -39,10 +49,6 @@ jobs:
           keytool -keyalg RSA -genkeypair -alias androiddebugkey \
             -keypass android -keystore debug.keystore -storepass android \
             -dname "CN=Android Debug,O=Android,C=US" -validity 9999
-
-      - name: Import project
-        run: |
-          ./godot --headless --editor --quit --path . || true
 
       - name: Export APK
         run: |
